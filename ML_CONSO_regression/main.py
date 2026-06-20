@@ -1,9 +1,9 @@
+#Imports bibliothèques standard
 from pathlib import Path
-
 import joblib
 import mlflow
 import mlflow.sklearn
-
+#Imports locaux des fonctions
 from src.ml_conso.data import load_data
 from src.ml_conso.evaluate import evaluate_model
 from src.ml_conso.features import select_features, split_data
@@ -15,13 +15,20 @@ from src.ml_conso.pipeline import (
 )
 from src.ml_conso.train import log_experiment
 
-
+#   Ce script est le point d'entrée de l'application. Il orchestre les différentes étapes du projet :
+#   - Chargement des données
 def log_step(message):
-    """Helper to print section headers consistently."""
     print("=" * 60)
     print(message)
     print("=" * 60)
-
+# FONCTION DE LOG POUR MIEUX VISUALISER LES ETAPES DANS LA CONSOLE
+#   - Sélection des features
+#   - Split train/test
+#   - Construction du pipeline d'entraînement
+#   - Entraînement du modèle
+#   - Évaluation du modèle
+#   - Log des métriques dans MLflow 
+#   - Sauvegarde du modèle et de ses artefacts (features, contrat) dans MLflow et dans un dossier local "artifacts"
 
 def main():
     log_step("CHARGEMENT DES DONNEES")

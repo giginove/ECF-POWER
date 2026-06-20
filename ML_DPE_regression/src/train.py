@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import json
 
-import joblib
-import mlflow
+import joblib # import joblib pour la sérialisation du modèle et du préprocesseur
+import mlflow # import mlflow pour le suivi des expériences et des modèles
 import numpy as np
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
@@ -15,9 +15,9 @@ from ML_DPE_regression.src.config import (
     MLFLOW_TRACKING_URI,
     get_latest_model_info_path,
     get_production_model_path,
-)
-from ML_DPE_regression.src.features import split_features_target
-from ML_DPE_regression.src.preprocessing import preprocess_pipeline
+) # import des constantes et fonctions de configuration pour le projet
+from ML_DPE_regression.src.features import split_features_target # import de la fonction pour séparer les features et la target
+from ML_DPE_regression.src.preprocessing import preprocess_pipeline # import de la fonction pour le prétraitement des données
 
 # ============================================================
 # 1. Extraction des features importantes

@@ -164,7 +164,7 @@ def predict_conso(data: dict):
     city_name = forecast["city"]["name"]
     meteo = merge_weather_sun(forecast)
 
-    # 2. Prédictions itératives
+    # 2. Prédictions itératives, on fait une prédiction pour chaque ligne du dataframe météo
     # On Transforme le dataframe en dictionnaire pour le parcourir
     meteo_dict_list = []
     for _, row in meteo.iterrows():
@@ -172,10 +172,10 @@ def predict_conso(data: dict):
         # Prediction désactivé pour les tests
         res_predict = predict("conso", ligne)
         # res_predict = {"prediction": 1}  # Ligne à supprimer en prod
-        ligne["Conso_Estimee"] = (1 - res_predict["prediction"]) * conso_jour
+        ligne["Conso_Estimee"] = (1 - res_predict["prediction"]) * conso_jour #recalculer la conso jour / 365 * coeff predict >> pour la conso nette jour par jour
 
         meteo_dict_list.append(ligne)
-
+        #nouveau dictionnaire avec la conso estimée pour chaque ligne du dataframe météo, 
     # 3. Préparation de la réponse
     df_result = pd.DataFrame(meteo_dict_list)
     df_result = df_result.rename(
