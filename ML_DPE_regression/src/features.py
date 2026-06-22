@@ -26,7 +26,7 @@ TOP_FEATURES: list[str] = [ # La liste des features utilisées pour entraîner l
     "annee_construction", # L'année de construction du bâtiment, qui peut être un indicateur de l'efficacité énergétique du bâtiment (les bâtiments plus anciens peuvent être moins efficaces).
     "qualite_isolation_enveloppe", # La qualité de l'isolation de l'enveloppe du bâtiment, qui est un facteur clé pour la consommation énergétique (une meilleure isolation peut réduire la consommation).
 ]
-Optionnel) si tu veux les utiliser dans preprocessing
+
 NUMERIC_FEATURES: list[str] = [
     "surface_habitable_logement", # La surface habitable du logement, qui est une mesure de la taille du logement en mètres carrés.
     "annee_construction", # L'année de construction du bâtiment, qui peut être un indicateur de l'efficacité énergétique du bâtiment (les bâtiments plus anciens peuvent être moins efficaces).
